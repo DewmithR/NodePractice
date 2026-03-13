@@ -16,6 +16,7 @@ const express = require('express');
 const app = express();
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 //old method
 //app.listen(PORT, function() {
@@ -32,6 +33,33 @@ app.listen(PORT, () => {
 //new method
 //app.listen(PORT)
 
+//Hi API
 app.get('/api/HI', (req, res) => {
     res.json({message: "HELLO!"});
+});
+
+// GET insert Screen
+app.get('/insert', (req, res) => {
+    res.send(`
+        <h1>Welcome</h1>
+        <p>Please enter your name to receive a greeting</p>
+        <form method="POST" action="/insert">
+            <input type="text" name="userName" placeholder="Enter your name"></input><br><br>
+            <button type="submit">Get Greeting</button>
+        </form>
+    `);
+});
+
+// POST take in the user's name and redirect
+app.post('/insert', (req, res) => {
+    userName = req.body.userName;
+    res.redirect('/display');
+});
+
+// GET display Screen
+app.get('/display', (req, res) => {
+    res.send(`
+        <h1>Hello ${userName}</h1>
+        <button onclick="window.history.back()">Go Back</button>
+    `);
 });
